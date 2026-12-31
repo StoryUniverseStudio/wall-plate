@@ -1,25 +1,57 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wall-plate",
   "title": "Wall plate",
   "description": "One adjustable wall plate for Blender, with two American sockets or a light switch.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wall-plate",
-  "tags": [
-    "american",
-    "electric",
-    "house",
-    "modern",
-    "outlet",
-    "socket",
-    "switch",
-    "wall"
-  ],
+  "tags": ["american", "electric", "house", "modern", "outlet", "socket", "switch", "wall"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "socket-plate", "name": "Socket plate", "offer": {"kind": "node_group", "name": "Wall plate"}, "settings": {"Seed": 1}},
+    {
+      "id": "switch-plate",
+      "name": "Switch plate",
+      "offer": {"kind": "node_group", "name": "Wall plate"},
+      "settings": {"Seed": 2, "Type": "Switch"}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Wall plate",
+        "kind": "node_group",
+        "file": "Wall plate.blend",
+        "settings": [
+          {
+            "name": "Type",
+            "type": "choice",
+            "default": "Sockets",
+            "choices": ["Sockets", "Switch"],
+            "description": "Two sockets, or a switch"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.07, "min": 0.03, "max": 0.2},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.1145, "min": 0.05, "max": 0.2},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0052, "min": 0.002, "max": 0.015},
+          {"name": "On", "type": "boolean", "default": false, "description": "Flips the switch up"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Plate", "Inside", "Slots", "Screw"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Wall plate", "kind": "object", "file": "Wall plate.blend"}
+    ]
   }
 }
